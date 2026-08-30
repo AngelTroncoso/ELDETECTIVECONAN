@@ -1,0 +1,296 @@
+/* ── Conan: El Detective — Estilos globales (temática brutalista) ──────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --negro: #0a0a0a;
+  --blanco: #f5f5f0;
+  --gris: #2a2a2a;
+  --gris-medio: #4a4a4a;
+  --gris-claro: #d4d4cc;
+  --acento: #e8c84a;       /* amarillo investigativo */
+  --rojo: #c0392b;
+  --verde: #27ae60;
+  --naranja: #e67e22;
+  --borde: 3px solid var(--negro);
+  --font: "Courier New", Courier, monospace;
+  --font-sans: system-ui, -apple-system, sans-serif;
+}
+
+html {
+  font-size: 16px;
+  background: var(--negro);
+  color: var(--blanco);
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--acento);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ── Utilidades brutalistas ─────────────────────────────────────────────── */
+
+.brutal-box {
+  border: var(--borde);
+  background: var(--blanco);
+  color: var(--negro);
+  padding: 1.25rem;
+}
+
+.brutal-box--dark {
+  background: var(--gris);
+  color: var(--blanco);
+}
+
+.brutal-btn {
+  display: inline-block;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.65rem 1.25rem;
+  border: var(--borde);
+  background: var(--acento);
+  color: var(--negro);
+  cursor: pointer;
+  transition: background 0.1s, transform 0.1s;
+  user-select: none;
+}
+
+.brutal-btn:hover {
+  background: var(--negro);
+  color: var(--acento);
+}
+
+.brutal-btn:active {
+  transform: translateY(2px);
+}
+
+.brutal-btn--ghost {
+  background: transparent;
+  color: var(--blanco);
+}
+
+.brutal-btn--ghost:hover {
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+.brutal-btn--danger {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.brutal-btn--danger:hover {
+  background: var(--blanco);
+  color: var(--rojo);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.5rem;
+  border: 2px solid currentColor;
+}
+
+.tag--posible  { color: var(--verde); }
+.tag--incierta { color: var(--naranja); }
+.tag--improbable { color: var(--rojo); }
+.tag--confirmado { color: var(--verde); }
+.tag--plausible { color: var(--naranja); }
+.tag--descartado { color: var(--rojo); }
+
+/* ── Pipeline timeline ───────────────────────────────────────────────────── */
+
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pipeline__paso {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--gris-medio);
+}
+
+.pipeline__indicador {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--gris-medio);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pipeline__indicador--activo {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: var(--negro);
+}
+
+.pipeline__indicador--completo {
+  border-color: var(--verde);
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+.pipeline__indicador--error {
+  border-color: var(--rojo);
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+/* ── Debate ──────────────────────────────────────────────────────────────── */
+
+.debate {
+  border: var(--borde);
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+.debate__header {
+  background: var(--negro);
+  color: var(--acento);
+  padding: 0.75rem 1rem;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.debate__turno {
+  padding: 1rem;
+  border-bottom: 2px solid var(--gris-claro);
+}
+
+.debate__turno:last-child {
+  border-bottom: none;
+}
+
+.debate__personaje {
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+}
+
+.debate__personaje--conan { color: var(--negro); }
+.debate__personaje--fisica { color: var(--gris-medio); }
+
+.debate__veredicto {
+  background: var(--negro);
+  color: var(--acento);
+  padding: 0.75rem 1rem;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ── Informe ─────────────────────────────────────────────────────────────── */
+
+.informe {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.informe__seccion {
+  border: var(--borde);
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+.informe__titulo {
+  background: var(--negro);
+  color: var(--blanco);
+  padding: 0.6rem 1rem;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.informe__cuerpo {
+  padding: 1rem;
+  line-height: 1.7;
+}
+
+/* ── Chat Q&A ────────────────────────────────────────────────────────────── */
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chat__burbuja {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--negro);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.chat__burbuja--usuario {
+  background: var(--negro);
+  color: var(--blanco);
+  align-self: flex-end;
+}
+
+.chat__burbuja--agente {
+  background: var(--blanco);
+  color: var(--negro);
+  align-self: flex-start;
+}
+
+/* ── Comparación monolítica ──────────────────────────────────────────────── */
+
+.mono-vs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .mono-vs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Responsivo base ─────────────────────────────────────────────────────── */
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
